@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Singularidade | Singular + RH</title>
+  <meta name="description" content="Descubra como a Singular simplifica a gestão de saúde da sua equipe com soluções integradas, insights estratégicos e atendimento humanizado. Mais eficiência para o RH e mais cuidado para os colaboradores.">
+  <link rel="stylesheet" href="./Estilos/Contato_styles.css">
+  <link rel="stylesheet" href="./Estilos/styles.css">
+  <link rel="icon" href="./Estilos/Img/image_home/Icon.ico" type="image/x-icon">
+
+  <!--BootsTrap-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+ 
+</head>
+<style>
+
+
+
+
+#carrosselDeElementos {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    #carrosselDeElementos h1 {
+      color: black;
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .carousel-wrapper {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .carousel-container {
+      width: 90%;
+      max-width: 1000px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      overflow-x: auto;
+      padding-bottom: 20px;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-carrosel {
+      flex: 0 0 70%;
+      scroll-snap-align: center;
+      margin: 0 10px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+      min-height: 250px;
+    }
+
+    .card-carrosel h3 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .card-carrosel p {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .indicators {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: lightgray;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .indicator.active {
+      background: #0033cc;
+    }
+
+    @media (max-width: 600px) {
+      .card-carrosel {
+        flex: 0 0 85%;
+        padding: 15px;
+      }
+
+      #carrosselDeElementos h1 {
+        font-size: 20px;
+      }
+
+      .card-carrosel h3 {
+        font-size: 18px;
+      }
+
+      .card-carrosel p {
+        font-size: 15px;
+      }
+    }
+
+
+
+
+
+
+  .QuemSomosSection{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-items:  center;
+    align-items: center;
+    margin: 50px 0px 50px 0px;
+  }
+  
+
+  #picole{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 50px 20px 100px;
+    text-align: center;
+    gap: 70px;
+    margin-top: 70px;
+
+  }
+
+ 
+
+  #picole h1 {
+    margin-bottom: 100px;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  #picole h2 {
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  #picole h3 {
+    margin-bottom: 30px;
+    font-size: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  #picole .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+ 
+    
+
+  #picole .card {
+    flex: 1;
+    padding: 30px 40px;
+    border-radius: 40px;
+    background: #fafafa;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    text-align: left;
+    height: auto;
+    width: 450px;
+    text-align: justify;
+  }
+
+  #picole img{
+    width: 750px;
+  }
+
+    /* Oculta a barra de rolagem */
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .img-perfil {
+      width: 100%;
+      max-width: 150px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 50%; /* se quiser manter arredondado */
+      margin-bottom: 30px;
+    }
+
+  @media (max-width: 600px) {
+    #picole {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    #picole img{
+      width: 95%;
+      margin-bottom: 50px;
+    }
+
+    .card p{
+      width: 90%;
+      font-size: 17px;
+
+    }
+
+    #picole h3{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+    }
+
+  }
+
+</style>
+<body>
+  <!-- Header com Logo e Navegação -->
+  <header>
+    <div class="header-container">
+      <div class="header-logo">
+        <!-- Ajuste o link se quiser que o logo aponte para outra rota -->
+        <a href="index.html">
+          <img src="./Estilos/Img/image_home/logo_horizontal_azul.png" alt="Singular Saúde Logo">
+        </a>
+      </div>
+  
+      <nav class="header-nav-pai">
+        <i class="bi bi-list" id="menu-toggle"></i>
+        <ul class="header-nav">
+            <!-- Item com dropdown -->
+            <li class="dropdown">
+                <a>Sobre <i class="bi bi-chevron-down"></i></a>
+                <ul class="submenu">
+                 
+          <li><a href="./singular.html">A Singular</a></li></li>
+                    <li><a href="./carreiras.html">Carreiras</a></li>
+                    <li><a href="./partners.html">Partners</a></li>
+                </ul>
+            </li>
+    
+            <li><a href="./index.html">Singularidade</a></li>
+            
+             <li><a href="./quem-somos.html">Quem Somos</a></li>
+            <li class="dropdown">
+              <a>Ajuda <i class="bi bi-chevron-down"></i></a>
+              <ul class="submenu">
+                  <li><a href="./contato.html">Contato</a></li>
+                  <li><a href="./FAQ.html">FAQ</a></li>
+              </ul>
+          </li>
+            
+            <!-- CTA Separado -->
+            <li class="header-cta">
+                <a href="" class="btn-chamada">Fale com a Singular</a>
+            </li>
+        </ul>
+      </nav>
+    </div>
+    
+  </header>
+  <section id="hero">
+    <div class="hero-content">
+      <h1>A EXPERIÊNCIA DE SAÚDE DA
+        SUA EQUIPE PODE SER INCRÍVEL</h1>
+      <p>Unimos tecnologia e um time de especialistas 
+        para apoiar estrategicamente o RH nas empresas.</p>
+      <!-- Imagem adicional do Hero -->
+       <!-- CTA: redireciona para /contato -->
+       <a href="" class="cta-btn" style="margin-bottom: 40px;">Agendar uma conversa</a> 
+      
+       <section id="picole" >
+      
+        <img src="Estilos/Img/image_singularidade/IMAGENS/img+txt.png" >
+
+            
+        <div style="display: flex; flex-direction: column; gap: 70px;">
+          <div class="card">
+            <h3> SOLUÇÕES
+              INTEGRADAS</h3>
+            <p>  Aqui você tem uma gestão
+              centralizada e estratégica
+              dos benefícios em um só
+              lugar, guias de saúde
+              focado em criar
+              experiências incríveis para
+              seus colaboradores e
+              muitas outras vantagens.
+             </p>
+          </div>
+         
+ 
+          <div class="card">
+            <h3> GESTÃO
+              CENTRALIZADA</h3>
+            <p> Nossas soluções
+              integradas oferecem 
+             uma abordagem holística,
+              simplificando
+              a gestão de benefícios e
+              proporcionando uma
+              experiência de saúde mais
+              satisfatória.</p>
+          </div>
+      
+        </div>
+        </div>
+       
+      </section>
+
+    </div>
+  </section>
+  <section class="QuemSomosSection" style="background-color: #f0f0f0; text-align: center; padding: 40px 20px;">
+    <img class="img-perfil" src="Estilos/Img/image_quemsomos/perfil1_recortado.png" alt="Melhor Corretora de Saúde">
+    <p style="font-size: 20px; max-width: 900px; margin: 30px auto; line-height: 1.6;">
+      <strong>“A Singular nasceu para cuidar da saúde das
+      pessoas, gerar insights e automatizar a vida do RH.
+      Nossa missão é simplificar e otimizar o acesso à
+      saúde para empresas e colaboradores.”</strong>
+    </p>
+  
+    <p><strong>DOUGLAS SILVA, COO & FOUNDER</strong></p>
+  </section>
+  
+
+<section id="carrosselDeElementos" >
+  <h1 style="color: black;"> MENOS TRABALHO PARA VOCÊ,
+    MAIS EFICIÊNCIA PARA SUA
+    EMPRESA.</h1>
+    <div class="carousel-wrapper">
+      <div class="carousel-container">
+        <div class="carousel" id="carousel">
+        <div class="card-carrosel">
+          <h3>Raio-x de saúde personalizado</h3>
+          <br>
+          <p>Programas de saúde e benefícios desenhados para o seu time,
+            combinando a cultura da empresa, o perfil dos colaboradores
+            e as metas estratégicas. Benefícios que se encaixam na
+            
+            medida certa, proporcionando experiências únicas e mais
+            satisfação.</p>
+          
+        </div>
+        <div class="card-carrosel">
+          <h3>Apoio contínuo e próximo</h3>
+          <br>
+          <p>Entendemos que a gestão de benefícios de saúde é uma
+            jornada contínua. Estaremos sempre ao seu lado, com
+            orientação estratégica e suporte operacional, para que você e
+            seu time tenham uma experiência de cuidado ágil, prática e
+            humanizada.</p>
+        </div>
+        <div class="card-carrosel">
+          <h3>Guia de saúde dedicado</h3>
+          <br>
+          <p>Nossa equipe de especialistas acompanha seus colaboradores
+            de perto: esclarecendo dúvidas, orientando sobre reembolsos,
+            rede credenciada e agendamentos, sempre com um
+            atendimento acolhedor e resolutivo.</p>
+        </div>
+
+        <div class="card-carrosel">
+          <h3>Movimentações cadastrais</h3>
+          <br>
+          <p>Deixe as burocracias com a gente. Gerenciamos inclusões,
+            exclusões e emissões de carteirinhas com agilidade, para que
+            você possa focar no que importa: cuidar de pessoas.</p>
+        </div>
+        <div class="card-carrosel">
+          <h3>Análise de Dados</h3>
+          <br>
+          <p>Transformamos dados em insights, assim você terá o apoio
+            necessário para tomar decisões embasadas, criando
+            programas mais eficazes e impulsionando o sucesso da sua
+            empresa.</p>
+        </div>
+
+        <div class="card-carrosel">
+          <h3>Maior previsibilidade nos reajustes</h3>
+          <br>
+          <p>Diga adeus às surpresas anuais. Unimos dados e nossos
+            conhecimentos sobre o seu time para uma melhor negociação
+            de reajuste junto da sua operadora, garantindo maior
+            previsibilidade.</p>
+        </div>
+
+        <div class="card-carrosel">
+          <h3>Canal único de atendimento para Governo</h3>
+          <br>
+          <p>Atendemos o setor público com soluções sob medida.
+            Oferecemos um canal exclusivo para demandas de órgãos
+            governamentais, garantindo agilidade e atendimento
+            especializado.</p>
+        </div>
+
+        <div class="card-carrosel">
+          <h3>Tempo recorde de resposta nas solicitações</h3>
+          <br>
+          <p>Entendemos a importância de um atendimento ágil e eficiente.
+            Garantimos um tempo recorde de resposta nas solicitações
+            dos nossos clientes, para que suas rotinas não sejam
+            afetadas.</p>
+        </div>
+
+        <div class="card-carrosel">
+          <h3>Assistência jurídica especializada</h3>
+          <br>
+          <p>Conte com nosso time jurídico para apoio em cancelamentos
+            de contratos, medicamentos de alto custo e outras demandas
+            legais. Segurança e orientação em saúde sempre que você
+            precisar.</p>
+        </div>
+      </div>
+      <div class="indicators" id="indicators"></div>
+  </div>
+
+</section>
+
+
+  <section id="sobre">
+    <h2 class="titulomedio">PRONTO PARA REVOLUCIONAR
+      A SAÚDE DA SUA EQUIPE?</h2>   
+    <!-- CTA: redireciona para /contato -->
+    <a href="https://wa.me/5511949395089" class="cta-btn-white" style="width: 250px; "> Quero uma demonstração</a>
+  </section>
+
+  <!-- Footer <section id="contato"> -->
+    <footer>
+
+      <section class="top-bar">
+        <a class="logo">
+          <img src="./Estilos/Img/image_home/logo_horizontal_azul.png" alt="Logo" style="height: 40px;">
+        </a>
+        <div class="reclame-aqui">
+          <a href="https://www.linkedin.com/company/singularsaude" target="_blank">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="https://www.instagram.com/eusingularsaude/" target="_blank">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="" target="_blank">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+        </div>
+      </section>
+      
+      <hr>
+      <div class="faleComAgenteDivPai">
+  
+        <div class="falaComAgenteFilho">
+          <h2>Fale com a gente</h2>
+          <div class="contato-info">
+            <p>(11) 97709-4841</p>         
+            <p>falecom@eusingularsaude.com.br</p>
+            <p>Atendimento das 9h às 18h (dias úteis) </p>
+            <p><strong>Atendimento em outras línguas e libras</strong> </p>
+          </div>
+          
+        </div>
+       
+         <div class="falaComAgenteFilho">
+          <h2> <strong>Links Rapidos</strong> </h2>
+          <a >Ajuda</a>
+          <a >Termos de uso</a>
+          <a >Política de privacidade</a>
+        </div>
+    
+      </div>
+  
+  
+        <hr>
+        <div class="paifilhos">
+          <div class="filho2">
+            <!-- Container para imagens à esquerda -->
+            <div class="imagens">
+              <a target="_blank">
+                <img src="./Estilos/Img/image_home/GPTW.png" alt="Selo GPTW" style="height: 40px;">
+              </a>
+              <a target="_blank">
+                <img src="./Estilos/Img/image_home/top-100-startups.png" alt="Top 100 Startups" style="height: 40px;">
+              </a>
+              <a href="https://www.reclameaqui.com.br/empresa/singular-corretora-de-seguros/">
+                <img src="./Estilos/Img/image_home/reclameaqui.png" alt="Selo Reclame Aqui" style="height: 40px;">
+              </a>
+            </div>
+        
+            <!-- Container para textos à direita -->
+            <div class="textosRodaPe">
+              <p>© 2025 All Rights Reserved Singular Saúde</p>
+              <p>CNPJ: 43.612.386/0001-03 | SUSEP 201074905</p>
+            </div>
+          </div>
+        </div>
+        
+        
+        <!-- Selo do Reclame Aqui com link -->
+       
+      </div>
+    </footer> 
+      <!-- 
+      <a href="https://wa.me/5511977094841" target="_blank" class="BtnWhatsFixo">
+      <i class="bi bi-whatsapp"></i>
+      -->
+</body>
+</html>
+<script src="js/script.js" defer></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const toggleBtn = document.getElementById('menu-toggle');
+        const headerNav = document.querySelector('.header-nav');
+        const headerLogo = document.querySelector('.header-logo');
+        const dropdownLinks = document.querySelectorAll('.dropdown > a');
+       funcaoNavBar(toggleBtn, headerNav, headerLogo, dropdownLinks);
+    });
+
+</script>
+
+<script>
+  const carousel = document.getElementById('carousel');
+  const indicators = document.getElementById('indicators');
+  const cards = carousel.querySelectorAll('.card-carrosel');
+  const total = cards.length;
+  let current = 0;
+
+  // Criar indicadores
+  cards.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.classList.add('indicator');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => {
+      scrollToCard(i);
+    });
+    indicators.appendChild(dot);
+  });
+
+  function scrollToCard(index) {
+    carousel.scrollTo({
+      left: cards[index].offsetLeft - carousel.offsetWidth / 2 + cards[index].offsetWidth / 2,
+      behavior: 'smooth'
+    });
+    updateIndicators(index);
+    current = index;
+  }
+
+  function updateIndicators(index) {
+    document.querySelectorAll('.indicator').forEach(dot => dot.classList.remove('active'));
+    if (indicators.children[index]) {
+      indicators.children[index].classList.add('active');
+    }
+  }
+
+  // Atualizar indicador com scroll manual
+  carousel.addEventListener('scroll', () => {
+    const center = carousel.scrollLeft + carousel.offsetWidth / 2;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    cards.forEach((card, i) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const distance = Math.abs(center - cardCenter);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = i;
+      }
+    });
+
+    updateIndicators(closestIndex);
+    current = closestIndex;
+  });
+
+  // Scroll automático a cada 4 segundos
+  setInterval(() => {
+    current = (current + 1) % total;
+    scrollToCard(current);
+  }, 2000);
+</script>

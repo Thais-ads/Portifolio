@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fale conosco - Como entrar em contato | Singular Saúde</title>
+  <meta name="description" content="Entre em contato com a Singular Saúde e encontre o plano de saúde ideal para você e sua família. Nossa equipe está pronta para te ajudar com atendimento personalizado e as melhores opções do mercado. Fale conosco agora!">
+  <link rel="stylesheet" href="Estilos/styles.css">
+  <link rel="stylesheet" href="Estilos/Contato_styles.css">
+  <link rel="icon" href="Estilos/Img/image_home/Icon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+
+<style>
+  
+  .contact-form{
+    font-size: 16px;
+  }
+
+  .contact-form select:focus {
+    border-color: #f0f0f0;
+    outline: none;
+  }
+  
+  /* Container principal do Select2 */
+  .select2-container--default .select2-selection--single {
+    background-color: #f0f0f0 !important;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px; /* Ajustado para 8px para uniformidade */
+    height: auto;
+    display: flex;
+    align-items: center;
+  }
+  
+  .contact-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: #f0f0f0;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: border-color 0.3s ease;
+  display: block; /* Adicionado para garantir que ocupe toda a largura disponível */
+}
+
+/* Para telas menores */
+@media (max-width: 768px) {
+  .contact-form select {
+    width: 100%;
+    font-size: 14px; /* Ajusta o tamanho da fonte para telas menores */
+    padding: 10px; /* Ajuste o padding para não ficar grande demais */
+  }
+}
+
+  /* Media Queries para Responsividade */
+  @media (max-width: 768px) {
+    .contact-container {
+      flex-direction: column; /* Coloca as colunas uma abaixo da outra */
+      align-items: center;
+    }
+  
+    .contact-info, .contact-form {
+      width: 90%; /* Reduz a largura para 90% da tela */
+      margin-bottom: 20px; /* Espaço entre as seções */
+    }
+  
+    .contact-info h2, .contact-form h2 {
+      font-size: 1.25rem; /* Ajusta o tamanho do título para telas menores */
+    }
+  
+    .contact-info .step {
+      font-size: 0.875rem; /* Ajusta o tamanho da descrição das etapas */
+    }
+  
+    .contact-form textarea {
+      height: 120px; /* Reduz a altura da área de texto para telas menores */
+    }
+  
+    .btn-chamada {
+      width: auto; /* Faz o botão ajustar ao conteúdo */
+      max-width: 250px; /* Define um tamanho máximo para o botão */
+      margin: 0 auto; /* Centraliza o botão */
+    }
+  }
+  
+  /* Para telas muito pequenas (ex: smartphones antigos) */
+  @media (max-width: 480px) {
+    .contact-info, .contact-form {
+      width: 100%; /* Coloca os elementos com 100% de largura */
+    }
+  
+    .contact-info h2, .contact-form h2 {
+      font-size: 1rem; /* Menor tamanho de fonte */
+    }
+  
+    .contact-info .step-number {
+      font-size: 1rem; /* Ajuste para melhor visualização */
+    }
+  
+    .contact-form textarea {
+      height: 100px; /* Ajusta ainda mais o tamanho da área de texto */
+    }
+  
+    .btn-chamada {
+      max-width: 200px; /* Ajusta o tamanho do botão em telas pequenas */
+    }
+  }
+  
+  /* Remove setinha padrão do select */
+  .contact-form select::-ms-expand {
+    display: none; /* IE/Edge */
+  }
+  
+  /* Adicionando personalização para o select2 */
+  .select2-container--default .select2-selection--single {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #fff;
+  }
+
+  #message{ 
+     font-size: 16px; 
+    font-family: inherit; 
+    opacity: 1;
+  }
+  
+  </style>
+  
+<body>
+  <!-- Header com Logo e Navegação -->
+ <header>
+    <div class="header-container">
+      <div class="header-logo">
+        <!-- Ajuste o link se quiser que o logo aponte para outra rota -->
+        <a href="index.html">
+          <img src="Estilos/Img/image_home/logo_horizontal_azul.png" alt="Singular Saúde Logo">
+         
+        </a>
+      </div>
+  
+      <nav class="header-nav-pai">
+        <i class="bi bi-list" id="menu-toggle"></i>
+        <ul class="header-nav">
+            <!-- Item com dropdown -->
+            <li class="dropdown">
+                <a>Sobre <i class="bi bi-chevron-down"></i></a>
+                <ul class="submenu">
+                 
+          <li><a href="./singular.html">A Singular</a></li></li>
+                    <li><a href="./carreiras.html">Carreiras</a></li>
+                    <li><a href="./partners.html">Partners</a></li>
+                </ul>
+            </li>
+    
+            <li><a href="./index.html">Singularidade</a></li>
+            
+             <li><a href="./quem-somos.html">Quem Somos</a></li>
+            <li class="dropdown">
+              <a>Ajuda <i class="bi bi-chevron-down"></i></a>
+              <ul class="submenu">
+                  <li><a href="./contato.html">Contato</a></li>
+                  <li><a href="./FAQ.html">FAQ</a></li>
+              </ul>
+          </li>
+            
+            <!-- CTA Separado -->
+            <li class="header-cta">
+                <a href="" class="btn-chamada">Fale com a Singular</a>
+            </li>
+        </ul>
+      </nav>
+    </div>
+    
+  </header>
+
+
+  <div class="destaque-image">
+    <img src="Estilos/Img/image_contato/contato.png" alt="Plano de Saúde Ideal">
+    <h2>Falar com a gente nunca foi tão fácil</h2>
+  </div>
+  
+
+
+  <div class="contact-container">
+    <!-- COLUNA ESQUERDA -->
+    <section class="contact-info">
+      <h2>Converse com a gente pra tirar suas dúvidas e resolver o que precisar</h2>
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-text">
+          Salve o número <strong>(11) 97709-4841</strong> no seu celular.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-text">
+          Abra o WhatsApp e comece a conversar com a gente.
+        </div>
+      </div>
+   
+      <a href="" target="_blank" class="btn-chamada">
+        Clique aqui para conversar
+      </a>
+      
+      <!--
+            <h2>Telefone</h2>
+      <p>Se quiser falar com a gente no telefone, é só ligar para:</p>
+      <p><strong>(11) 2436-4766</strong></p>
+      -->
+
+
+      <h2 >Email</h2>
+      <p>Se quiser falar com a gente por email, é só escrever para:</p>
+      <p><a class="paragrafoestilo" href="mailto:tatuape@eusingularsaude.com.br" >falecom@eusingularsaude.com.br</a></p>
+    </section>
+
+    <!-- COLUNA DIREITA -->
+    <section class="contact-form">
+      <h2 >Solicitar um contato</h2>
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="nome" name="nome" placeholder="Nome e sobrenome" style="background-color: #f0f0f0;" required>
+        </div>
+      
+        <div class="form-group">
+          <input type="tel" id="telefone" name="telefone" placeholder="Seu melhor telefone" style="background-color: #f0f0f0;" required>
+        </div>
+      
+        <div class="form-group">
+          <input type="email" id="email" name="email" placeholder="Seu melhor email" style="background-color: #f0f0f0;" required>
+        </div>
+      
+        <div class="form-group">
+          <select id="cidade" name="cidade" required style="background-color: #f0f0f0;">
+            <option value="" disabled selected>Selecione sua cidade</option>
+          </select>
+        </div>
+        
+      
+        <div class="form-group" style="margin-top: 20px;">
+          <textarea id="message" name="message" placeholder="Mensagem" style="background-color: #f0f0f0;" required></textarea>
+        </div>
+      
+        <p class="privacy-note">
+          Ao enviar seus dados, você autoriza que a Singular entre em contato e está ciente da
+          <a href="/politica-privada.html">Política de Privacidade</a> e <a href="/politica-privada.html">Termos de Uso</a>.
+        </p>
+      
+        <button type="submit" class="btn-chamada">Solicitar contato</button>
+      </form>
+      
+      
+    </section>
+  </div>
+
+
+
+  <!-- Address Section -->
+  <section class="addresses" style="background-color: #f0f0f0; width: 100%; ">
+    <div class="address-container">
+      <div class="address-block">
+        <h2 style="color: black;">Unidade Tatuapé</h2>
+        <p><i class="fas fa-map-marker-alt"></i> Praça Sílvio Romero, 55, Conjunto 97, Tatuapé, São Paulo</p>
+        <p><i class="fab fa-whatsapp"></i> (11) 97709-4841</p>
+        <p><i class="fas fa-envelope"></i> tatuape@eusingularsaude.com.br</p>
+      </div>
+    
+      <div class="address-block">
+        <h2 style="color: black;">Unidade Faria Lima</h2>
+        <p><i class="fas fa-map-marker-alt"></i> Rua Cláudio Soares, 72, Conjunto 419, Pinheiros, São Paulo</p>
+        <p><i class="fab fa-whatsapp"></i> (11) 92005-7003</p>
+        <p><i class="bi bi-telephone-fill"></i> (11) 5239-7635</p>
+        
+        <p><i class="fas fa-envelope"></i> farialima@eusingularsaude.com.br</p>
+      </div>
+    </div>
+    
+  </section>
+  
+
+  <section id="sobre">
+    <h2>NÓS SOMOS A MUDANÇA!</h2>   
+    <!-- CTA: redireciona para /contato -->
+   
+  </section>
+  <footer>
+
+    <section class="top-bar">
+      <a class="logo">
+        <img src="./Estilos/Img/image_home/logo_horizontal_azul.png" alt="Logo" style="height: 40px;">
+      </a>
+      <div class="reclame-aqui">
+        <a href="https://www.linkedin.com/company/singularsaude" target="_blank">
+          <i class="bi bi-linkedin"></i>
+        </a>
+        <a href="https://www.instagram.com/eusingularsaude/" target="_blank">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="" target="_blank">
+          <i class="bi bi-whatsapp"></i>
+        </a>
+      </div>
+    </section>
+    
+    <hr>
+    <div class="faleComAgenteDivPai">
+
+      <div class="falaComAgenteFilho">
+        <h2>Fale com a gente</h2>
+        <div class="contato-info">
+          <p>(11) 97709-4841</p>         
+          <p>falecom@eusingularsaude.com.br</p>
+          <p>Atendimento das 9h às 18h (dias úteis) </p>
+          <p><strong>Atendimento em outras línguas e libras</strong> </p>
+        </div>
+        
+      </div>
+     
+       <div class="falaComAgenteFilho">
+        <h2> <strong>Links Rapidos</strong> </h2>
+        <a >Ajuda</a>
+        <a >Termos de uso</a>
+        <a >Política de privacidade</a>
+      </div>
+  
+    </div>
+
+
+      <hr>
+      <div class="paifilhos">
+        <div class="filho2">
+          <!-- Container para imagens à esquerda -->
+          <div class="imagens">
+            <a target="_blank">
+              <img src="./Estilos/Img/image_home/GPTW.png" alt="Selo GPTW" style="height: 40px;">
+            </a>
+            <a target="_blank">
+              <img src="./Estilos/Img/image_home/top-100-startups.png" alt="Top 100 Startups" style="height: 40px;">
+            </a>
+            <a href="https://www.reclameaqui.com.br/empresa/singular-corretora-de-seguros/">
+              <img src="./Estilos/Img/image_home/reclameaqui.png" alt="Selo Reclame Aqui" style="height: 40px;">
+            </a>
+          </div>
+      
+          <!-- Container para textos à direita -->
+          <div class="textosRodaPe">
+            <p>©️ 2025 All Rights Reserved Singular Saúde</p>
+            <p>CNPJ: 43.612.386/0001-03 | SUSEP 201074905</p>
+          </div>
+        </div>
+      </div>
+      
+      
+      <!-- Selo do Reclame Aqui com link -->
+     
+    </div>
+  </footer> 
+  <!-- 
+      <a href="https://wa.me/5511977094841" target="_blank" class="BtnWhatsFixo">
+      <i class="bi bi-whatsapp"></i>
+      -->
+  
+</body>
+</html>
+
+<script src="js/script.js" defer></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const toggleBtn = document.getElementById('menu-toggle');
+        const headerNav = document.querySelector('.header-nav');
+        const headerLogo = document.querySelector('.header-logo');
+        const dropdownLinks = document.querySelectorAll('.dropdown > a');
+       funcaoNavBar(toggleBtn, headerNav, headerLogo, dropdownLinks);
+    });
+
+</script>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js " ></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js "></script>
+
+
+  
+
+  
+  <script>
+    (function() {
+  emailjs.init("E_M-HA1isXfL-37ns");
+})();
+
+// Envio de formulário com feedback e tratamento de erros
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const form = this;
+  const btn = form.querySelector('button[type="submit"]');
+  if (btn) btn.disabled = true;
+
+  emailjs.sendForm('service_ziwl7z8', 'template_t4vow5p', form)
+    .then(() => {
+      Swal.fire({
+        icon: 'success',
+        title: 'Sucesso!',
+        text: 'Nosso time entrará em contato em breve para explicar os próximos passos. :)',
+        confirmButtonColor: '#6200ea'
+      }).then(() => {
+        location.reload(); // 🔁 recarrega a página após o clique no botão
+      });
+
+      form.reset();
+      if (btn) btn.disabled = false;
+
+      const modal = document.getElementById("partnerModal");
+      if (modal) modal.style.display = "none";
+    })
+    .catch(error => {
+      console.error('Erro no envio do EmailJS:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Erro ao enviar!',
+        text: 'Por favor, tente novamente mais tarde.',
+        confirmButtonColor: '#d33'
+      });
+      if (btn) btn.disabled = false;
+    });
+});
+
+  </script>
+  
+  <script>
+    async function carregarCidades() {
+  const select = document.getElementById('cidade');
+
+  try {
+    const response = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/municipios');
+    const cidades = await response.json();
+
+    cidades.forEach(cidade => {
+      const option = document.createElement('option');
+      option.value = cidade.nome;
+      option.textContent = cidade.nome;
+      select.appendChild(option);
+    });
+  } catch (error) {
+    console.error('Erro ao carregar cidades:', error);
+  }
+}
+
+    document.addEventListener('DOMContentLoaded', carregarCidades);
+
+
+    $(document).ready(function() {
+      $('#cidade').select2({
+        placeholder: 'Selecione sua cidade',
+        allowClear: true,
+        width: '100%'
+      });
+  
+      $(window).resize(function() {
+        $('#cidade').select2('close').select2({
+          width: '100%' 
+        });
+      });
+    });
+  
+    const phoneInput = document.getElementById("telefone");
+    phoneInput.addEventListener("input", function(e) {
+      let value = e.target.value.replace(/\D/g, "");
+  
+      if (value.length > 11) value = value.slice(0, 11);
+  
+      if (value.length >= 2) {
+        value = "(" + value.slice(0, 2) + ") " + value.slice(2);
+      }
+      if (value.length >= 10) {
+        value = value.slice(0, 10) + "-" + value.slice(10);
+      } else if (value.length >= 9) {
+        value = value.slice(0, 9) + "-" + value.slice(9);
+      }
+  
+      e.target.value = value;
+    });
+
+
+ 
+   </script> 
+</body>
+</html>

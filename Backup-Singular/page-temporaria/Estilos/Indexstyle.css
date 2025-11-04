@@ -1,0 +1,325 @@
+.image-singularidade {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;  /* Remove qualquer margem externa */
+  padding: 0;
+}
+
+
+.image-singularidade img {
+  width: 100%;
+  display: flex;
+  object-fit: cover;
+  max-height: 1200px;
+}
+
+ /* Cor de todos os textos */
+.text p {
+  color: white;
+}
+.ttext p {
+  color: white;
+}
+
+.ttext {
+  position: absolute;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+  font-size: 1.1rem;
+  line-height: 1.6;       /* aumenta o espaçamento entre linhas */
+  text-align: left;   /* permite que o texto quebre normalmente */
+
+}
+/* Texto posicionado sobre a imagem (ou fundo) */
+.text {
+  position: absolute;      /* Posicionamento absoluto dentro do container */
+  color: #fff;             /* Cor branca para o texto */
+  font-weight: bold;       /* Texto em negrito */
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); /* Sombra para melhorar legibilidade do texto */
+  font-size: 1.1rem;       /* Tamanho da fonte relativo ao root */
+  line-height: 1.4;    
+     /* Espaçamento entre linhas */
+}
+
+
+/* Estilo para elementos span dentro do texto */
+.text span {
+  font-style: italic;      /* Texto em itálico */
+  font-weight: normal;     /* Peso normal (remove o negrito herdado) */
+}
+
+/* Posicionamento da área de texto 'solucoes' */
+.solucoes {
+top:20%;                /* 10% do topo */
+right: 10%;               /* 5% da borda direita */
+text-align: center;       /* Texto alinhado à direita */
+}
+
+/* Linha inclinada antes do texto 'solucoes' */
+.solucoes::before {
+content: "";
+position: absolute;
+width: 80px;
+height: 3px;
+background: white;
+right: 15px;            /* Desloca a linha para fora à direita */
+transform-origin: left center;
+transform: rotate(-150deg); /* Rotaciona a linha para -20 graus */
+bottom: -3px;
+}
+
+
+
+
+/* Pequena bolinha circular depois da linha do 'solucoes' */
+.solucoes::after {
+content: "";
+position: absolute;
+width: 10px;             /* Largura da bolinha */
+height: 10px;            /* Altura da bolinha */
+background: white;       /* Cor branca */
+border-radius: 50%;      /* Deixa a div circular */
+bottom: 197px;            /* Alinha verticalmente com a linha */
+right: 160px;            /* Posiciona horizontalmente à direita, ajustado para alinhar com a ponta da linha */
+bottom: 35px;
+}
+
+
+
+
+
+
+/* Posicionamento da área de texto 'consultoria' */
+.consultoria {
+top: 25%;                /* 10% do topo do container */
+left:10%; 
+text-align: left; 
+ /* Alinha verticalmente com a linha */
+          /* 5% da borda esquerda do container */
+}
+
+/* Posicionamento da linha inclinada antes do texto consultoria */
+.consultoria::before {
+content: "";             /* Gera conteúdo vazio (linha) */
+position: absolute;      /* Posiciona relativamente ao .consultoria */
+width: 80px;             /* Largura da linha */
+height: 3px;             /* Altura da linha */
+background: white;       /* Cor branca */          
+left: 100px;             /* Posição para a esquerda da área de texto */
+transform-origin: left center; /* Origem da transformação */
+transform: rotate(-30deg); /* Rotaciona a linha em 20 graus para dar inclinação */
+bottom: 55px;   
+}
+
+
+
+
+
+/* Pequena bolinha circular depois da linha do 'solucoes' */
+.consultoria::after {
+content: "";
+position: absolute;
+width: 10px;             /* Largura da bolinha */
+height: 10px;            /* Altura da bolinha */
+background: white;       /* Cor branca */
+border-radius: 50%;      /* Deixa a div circular */
+bottom: 93px;            /* Alinha verticalmente com a linha */
+right: 27px;            /* Posiciona horizontalmente à direita, ajustado para alinhar com a ponta da linha */
+}
+
+
+
+
+
+
+/*lINHA NORMAL*/
+.line {
+  width: 267px;
+  height: 3px;
+  background: white;
+  margin-bottom: 55px;
+ 
+  }
+   .consultoria .line {
+    margin-left: -165px;
+  }
+
+
+  .lineeSolution {
+    
+    position: absolute;
+    top: [valor]; /* ajuste baseado na posição vertical */
+    left: 136px; /* mais alto = mais à esquerda */
+    width: 120%;  /* ajuste conforme necessário */
+    height: 3px;
+    background-color: white;
+  }
+  .linee {
+    position: absolute;
+    top: [valor];             /* ajuste vertical correto aqui */
+    left: 80px;               /* quanto menor, mais à esquerda começa */
+    width: 261px;             /* AUMENTE isso para crescer para a esquerda */
+    height: 3px;
+    background-color: white;
+    margin-top: -10px;        /* opcional */
+  }
+  
+
+  .suporte {
+    position: absolute;        /* se estiver posicionando manualmente */
+    top: 65%;                  /* aumente para descer */
+    right: 5%;
+    width: -50px;              /* defina largura válida ou remova */
+    text-align: left; /* Alinhamento do texto para ficar do lado da bolinha */
+  }
+  
+
+
+
+
+/* Linha inclinada antes do texto 'suporte' */
+.suporte::before {
+content: "";
+position: absolute;
+width: 60px;
+height: 3px;
+background: white;
+bottom: 150px;            /* 50px da base do container */
+right:120px;             /* 76px da borda direita */
+transform-origin: left center;
+transform: rotate(-210deg); /* Rotaciona a linha em -45 graus */
+}
+
+/* Pequena bolinha circular depois da linha do 'suporte' */
+.suporte::after {
+content: "";
+position: absolute;
+width: 10px;             /* Largura da bolinha */
+height: 10px;            /* Altura da bolinha */
+background: white;       /* Cor branca */
+border-radius: 50%;      /* Deixa a div circular */
+bottom: 115px;            /* Alinha verticalmente com a linha */
+right: 230px;            /* Posiciona horizontalmente à direita, ajustado para alinhar com a ponta da linha */
+}
+
+
+ /* Dispositivos mobile */
+ @media (max-width: 600px) {
+
+  /* Ajuste textos */
+  .text p,
+  .ttext p {
+      color: white;
+      font-size: 10px;
+      align-items: end;
+  }
+
+
+  .line {
+    width:  150px;
+    height: 3px;
+    background: white;
+    bottom:-20px;
+    left: 45px; /* Ajuste para mobile */
+    position: absolute;
+    
+}
+
+  /*  linha inclinada antes do texto consultoria */
+  .consultoria::before {
+      width: 40px;
+      background: white;
+      left: 30px;
+      transform: rotate(-30deg);
+    
+      top: 50px; /* Posicionei no topo para ajustar */
+  }
+
+  .consultoria::after {
+    top: 28px;
+    right: 14px;
+    background: white;
+}
+
+/* Linha RETA SOLUCOES */
+  .lineeSolution {
+    width: 78px;
+    height: 3px;
+    background: white;
+    top:50px;
+    left: 40px; /* Ajuste para mobile */
+    position: absolute;
+}
+
+
+  /* Linha inclinada antes do texto solucoes */
+  .solucoes::before {
+      width: 40px;
+      height: 3px;
+      background: white;
+      right: 10px;
+      transform: rotate(-150deg);
+      top: 51px;
+      bottom: auto; /* remove bottom para evitar conflito */
+  }
+
+  /* Bolinha solucoes */
+  .solucoes::after {
+      bottom: 52px;
+      right: 80px;
+      background: white;
+  }
+
+
+
+   /* Linha RETA SUPORTE */
+  .linee {
+      width:  88px;
+      height: 3px;
+      background: white;
+      bottom: 75px;
+      left: 20px; /* Ajuste para mobile */
+      position: absolute;
+  }
+
+  /* Linha inclinada antes do texto suporte */
+  .suporte::before {
+      width: 40px;
+      height: 3px;
+      background: white;
+      top: 35px;
+      right:78px;
+      transform: rotate(-27deg);
+      
+  }
+
+  /* Bolinha suporte */
+  .suporte::after {
+      top: 33px;
+      right: 115px;
+      background: white;
+  }
+
+  /* Ajustes suporte */
+  .suporte {
+      top: 60%;
+      right: 5%;
+      width: auto;
+      position: absolute;
+      text-align: left;
+  }
+
+ 
+}
+
+
+
+
+
+
+
+
+  
+  
